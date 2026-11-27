@@ -1,12 +1,14 @@
-import { practiceLabel } from '../houseWords.js';
+import { practiceLabel } from '../vocabulary.js';
 
-export default function WordPanel({ words, learned, onSelect, onReset }) {
+export default function WordPanel({ stop, learned, onSelect, onReset, onContinue }) {
+  const complete = learned.size === stop.words.length;
+
   return (
     <aside className="word-panel" aria-labelledby="words-title">
-      <h2 id="words-title">Room words</h2>
+      <h2 id="words-title">{stop.wordsTitle}</h2>
       <p>Say the Arabic word before choosing an answer.</p>
       <ul className="word-list" id="word-list">
-        {words.map(word => {
+        {stop.words.map(word => {
           const done = learned.has(word.id);
           return (
             <li key={word.id}>
@@ -23,10 +25,11 @@ export default function WordPanel({ words, learned, onSelect, onReset }) {
           );
         })}
       </ul>
-      <p className="completion" id="completion" role="status" hidden={learned.size !== words.length}>
-        <strong>Ready for the market!</strong> You’ve learned all {words.length} words in Juha’s house.
+      <p className="completion" id="completion" role="status" hidden={!complete}>
+        <strong>{stop.successTitle}</strong> {stop.successText}
       </p>
-      <button type="button" className="room-reset" aria-haspopup="dialog" onClick={onReset}>Reset room</button>
+      {complete && <button type="button" className="chapter-button panel-continue" onClick={onContinue}>{stop.nextLabel}</button>}
+      <button type="button" className="room-reset" aria-haspopup="dialog" onClick={onReset}>Reset {stop.area}</button>
     </aside>
   );
 }

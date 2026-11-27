@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import ListenButton from './ListenButton.jsx';
 
-export default function QuizCard({ word, choices, onCorrect, onClose }) {
+export default function QuizCard({ word, choices, onCorrect, onClose, continueLabel = 'Back to the room' }) {
   const [wrongAnswers, setWrongAnswers] = useState([]);
   const [result, setResult] = useState(null);
   const dialogRef = useRef(null);
@@ -89,7 +89,7 @@ export default function QuizCard({ word, choices, onCorrect, onClose }) {
         <p className={review ? 'answer-feedback success' : 'answer-feedback'} id="answer-feedback" role="status">{feedback}</p>
         {review && (
           <form method="dialog">
-            <button className="continue-button" ref={continueRef}>Back to the room <span aria-hidden="true">→</span></button>
+            <button className="continue-button" ref={continueRef}>{continueLabel} <span aria-hidden="true">→</span></button>
           </form>
         )}
       </div>

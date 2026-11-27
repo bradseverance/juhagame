@@ -1,5 +1,4 @@
-import houseImage from '../../assets/juhas-house-v2.webp';
-import { practiceLabel } from '../houseWords.js';
+import { practiceLabel } from '../vocabulary.js';
 
 function Hotspot({ name, label, rect, learned, onClick }) {
   const [x, y, width, height] = rect;
@@ -18,17 +17,17 @@ function Hotspot({ name, label, rect, learned, onClick }) {
   );
 }
 
-export default function RoomScene({ words, learned, onSelect }) {
+export default function RoomScene({ stop, learned, onSelect }) {
   return (
     <figure className="room-frame">
-      <div className="room-scene" id="room-scene" role="group" aria-label="Interactive illustration of Juha’s house">
+      <div className="room-scene" id="room-scene" role="group" aria-label={stop.sceneLabel}>
         <img
-          src={houseImage}
+          src={stop.image}
           width="1536"
           height="1024"
-          alt="Juha’s wife and son sit together near the bed. A coffee cup sits on a table between two chairs."
+          alt={stop.imageAlt}
         />
-        {words.flatMap(word => word.spots.map((rect, index) => (
+        {stop.words.flatMap(word => word.spots.map((rect, index) => (
           <Hotspot
             key={`${word.id}-${index}`}
             name={word.name}

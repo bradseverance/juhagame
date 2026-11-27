@@ -12,27 +12,3 @@ export const houseWords = [
   { id: 'door', name: 'Door', prompt: 'A door', arabic: 'بَابٌ', reading: 'bāb', spots: [[88, 40, 16, 48]] },
   { id: 'carpet', name: 'Carpet', prompt: 'A carpet', arabic: 'سَجَّادَةٌ', reading: 'sajjāda', spots: [[58, 88, 51, 18]] },
 ];
-
-const otherFamilyTerms = ['أُمٌّ', 'أَخٌ', 'أُخْتٌ', 'بِنْتٌ', 'عَمٌّ'];
-
-function shuffle(choices) {
-  const result = [...choices];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
-
-export function makeChoices(word) {
-  const distractors = houseWords
-    .filter(other => other.id !== word.id && other.family === word.family)
-    .map(other => other.arabic);
-
-  if (word.family) distractors.push(...otherFamilyTerms);
-  return shuffle([word.arabic, ...shuffle(distractors).slice(0, 4)]);
-}
-
-export function practiceLabel(name, learned) {
-  return learned ? `${name}, learned. Review word.` : name;
-}
