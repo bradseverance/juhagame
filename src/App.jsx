@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import QuizCard from './components/QuizCard.jsx';
+import ResetRoomDialog from './components/ResetRoomDialog.jsx';
 import RoomScene from './components/RoomScene.jsx';
 import WordPanel from './components/WordPanel.jsx';
 import { houseWords, makeChoices } from './houseWords.js';
-import { progressPrefix, readLearnedWords, saveLearnedWord } from './progress.js';
+import { clearLearnedWords, progressPrefix, readLearnedWords, saveLearnedWord } from './progress.js';
 
 export default function App() {
   const [learned, setLearned] = useState(readLearnedWords);
   const [card, setCard] = useState(null);
+  const [confirmingReset, setConfirmingReset] = useState(false);
   const complete = learned.size === houseWords.length;
 
   useEffect(() => {
@@ -34,6 +36,11 @@ export default function App() {
     return earnedPoint;
   }
 
+  function resetRoom() {
+    clearLearnedWords();
+    setLearned(new Set());
+  }
+
   return (
     <>
       <header className="site-header">
@@ -52,7 +59,7 @@ export default function App() {
             <h1 id="room-title">Juha’s House</h1>
             <p className="story">Juha is getting ready for the market. Explore his house and name what you find in Arabic.</p>
           </div>
-          <div className="score" id="score" data-complete={complete ? '' : undefined}>
+          <div className="score" id="score" data-complete={complete ? '' : undefined} aria-live="polite" aria-atomic="true">
             <span className="score-label">Score</span>
             <span className="score-total">
               <strong id="score-value">{learned.size}</strong>
@@ -63,11 +70,12 @@ export default function App() {
 
         <div className="play-area">
           <RoomScene words={houseWords} learned={learned} onSelect={openCard} />
-          <WordPanel words={houseWords} learned={learned} onSelect={openCard} />
+          <WordPanel words={houseWords} learned={learned} onSelect={openCard} onReset={() => setConfirmingReset(true)} />
         </div>
       </main>
 
       {card && <QuizCard {...card} onCorrect={learnWord} onClose={() => setCard(null)} />}
+      {confirmingReset && <ResetRoomDialog onReset={resetRoom} onClose={() => setConfirmingReset(false)} />}
     </>
   );
 }

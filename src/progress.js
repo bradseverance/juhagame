@@ -18,3 +18,11 @@ export function saveLearnedWord(id) {
     // React state preserves progress for the current visit when storage is unavailable.
   }
 }
+
+export function clearLearnedWords() {
+  try {
+    for (const { id } of houseWords) localStorage.removeItem(progressPrefix + id);
+  } catch {
+    // The room can still reset its in-memory progress.
+  }
+}

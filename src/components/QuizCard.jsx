@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import ListenButton from './ListenButton.jsx';
 
 export default function QuizCard({ word, choices, onCorrect, onClose }) {
   const [wrongAnswers, setWrongAnswers] = useState([]);
@@ -63,6 +64,7 @@ export default function QuizCard({ word, choices, onCorrect, onClose }) {
           <div className="review" id="review">
             <span className="arabic" id="review-arabic" lang="ar" dir="rtl">{word.arabic}</span>
             <span className="reading">{word.reading}</span>
+            <ListenButton word={word.arabic} />
           </div>
         ) : (
           <div className="answers" id="answers" ref={answersRef}>

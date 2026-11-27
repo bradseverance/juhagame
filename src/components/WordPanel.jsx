@@ -1,6 +1,6 @@
 import { practiceLabel } from '../houseWords.js';
 
-export default function WordPanel({ words, learned, onSelect }) {
+export default function WordPanel({ words, learned, onSelect, onReset }) {
   return (
     <aside className="word-panel" aria-labelledby="words-title">
       <h2 id="words-title">Room words</h2>
@@ -26,6 +26,7 @@ export default function WordPanel({ words, learned, onSelect }) {
       <p className="completion" id="completion" role="status" hidden={learned.size !== words.length}>
         <strong>Ready for the market!</strong> You’ve learned all {words.length} words in Juha’s house.
       </p>
+      <button type="button" className="room-reset" aria-haspopup="dialog" onClick={onReset}>Reset room</button>
     </aside>
   );
 }

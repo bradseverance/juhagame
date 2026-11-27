@@ -78,6 +78,8 @@ figcaption { display: flex; align-items: center; gap: 9px; padding: 11px 16px; b
 .word-button.learned .word-marker { background: var(--green); border-color: var(--green); }
 .completion { margin-top: 15px; padding: 11px 12px; border: 1px solid #71906b; border-radius: 5px; color: #e3edcd; background: #294638; font-size: .83rem; }
 .completion strong { display: block; color: #e2f5c9; }
+.room-reset { min-height: 44px; margin-top: 8px; padding: 4px 10px; border: 1px solid #546259; border-radius: 6px; background: transparent; color: #d7ded0; font-size: .82rem; }
+.room-reset:hover { border-color: var(--gold); color: var(--gold); }
 
 .quiz {
   width: min(460px, calc(100% - 24px));
@@ -111,6 +113,14 @@ figcaption { display: flex; align-items: center; gap: 9px; padding: 11px 16px; b
 .review { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 13px; border: 1px solid #6e895f; border-radius: 6px; background: #e0edcd; color: #32492d; }
 .review .arabic { font-size: 2rem; }
 .reading { font: italic 1.05rem var(--serif); }
+.listen-button, .reset-actions button { min-height: 44px; padding: 5px 12px; border: 1px solid #9a9f79; border-radius: 5px; background: #fff9e9; color: #354e3f; font-size: .87rem; font-weight: 700; }
+.listen-button { margin-top: 6px; }
+.listen-button:hover, .reset-actions button:hover { background: #f2e4c0; }
+.speech-message { margin-top: 4px; color: #684931; font-size: .83rem; text-align: center; }
+.speech-message:empty { margin: 0; }
+.reset-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+.reset-actions .confirm-reset { border-color: #8b4937; background: #813f30; color: #fff9e9; }
+.reset-actions .confirm-reset:hover { background: #6e3428; }
 .continue-button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 45px; margin-top: 13px; padding: 6px 13px; border: 1px solid #354e3f; border-radius: 5px; background: #2b493b; color: #ffefd0; font-size: .9rem; font-weight: 700; }
 .continue-button:hover { background: #365744; }
 .quiz button:focus-visible { outline-color: #206659; outline-offset: 2px; }

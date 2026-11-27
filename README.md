@@ -15,6 +15,8 @@ Open the address printed by Vite. The game uses React components for the scene, 
 
 On a keyboard, use **1** through **5** to choose an answer and **Esc** to close the card. Progress is stored in the current browser for the address where you play.
 
+Choose **Listen in Arabic** after answering or reviewing a card. Pronunciation uses an Arabic voice provided by your browser. To replay the whole room, choose **Reset room** under **Room words** and confirm.
+
 The [original five-stop trail](public/classic.html) is available from the game header and keeps its own progress.
 
 ## Publish
